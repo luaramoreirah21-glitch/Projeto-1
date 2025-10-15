@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Chá Revelação</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; text-align:center; padding:50px; background:#f3e5f5; }
+    h1 { color:#9c27b0;}
+    ul { list-style:none; padding:0; font-size:18px; }
+    li { background:#eee; margin:8px 0; padding:10px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <h1>Lista Chá Revelação</h1>
+  <ul id="lista"></ul>
+
+  <script>
+    const senha = prompt("Digite a senha:");
+
+    fetch("/.netlify/functions/get-names", {
+      headers: { "Authorization": "Bearer " + senha }
+    })
+    .then(resp => {
+      if(!resp.ok) throw new Error("Não autorizado");
+      return resp.json();
+    })
+    .then(nomes => {
+      const ul = document.getElementById("lista");
+      nomes.forEach(obj => {
+        const li = document.createElement("li");
+        li.innerText = obj.name;
+        ul.appendChild(li);
+      });
+    })
+    .catch(err => {
+      document.body.innerHTML = "<p>Acesso negado.</p>";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
